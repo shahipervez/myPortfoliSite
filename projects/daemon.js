@@ -31,52 +31,52 @@ function drawDemon() {
   if (state === "speaking") targetAmp = 0.25 + Math.abs(Math.sin(tt * 13) * Math.sin(tt * 5.3)) * 0.75; else targetAmp = 0;
   const cx = w / 2, cy = h * 0.52, s = Math.min(w, h) / 420;
   const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, h * 0.7);
-  g.addColorStop(0, state === "speaking" ? "#2a0508" : "#170406"); g.addColorStop(1, "#050505");
+  g.addColorStop(0, state === "speaking" ? "#262626" : "#161616"); g.addColorStop(1, "#000");
   ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   // HUD rings
-  ctx.strokeStyle = `rgba(255,45,63,${state === "listening" ? 0.5 + 0.3 * Math.sin(tt * 8) : 0.18})`; ctx.lineWidth = 1;
+  ctx.strokeStyle = `rgba(255,255,255,${state === "listening" ? 0.5 + 0.3 * Math.sin(tt * 8) : 0.18})`; ctx.lineWidth = 1;
   [150, 175].forEach((R, k) => { ctx.beginPath(); ctx.arc(cx, cy, R * s, tt * (k ? -0.4 : 0.6), tt * (k ? -0.4 : 0.6) + Math.PI * 1.6); ctx.stroke(); });
-  if (state === "thinking") for (let k = 0; k < 3; k++) { ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(cx + Math.cos(tt * 4 + k * 2.1) * 162 * s, cy + Math.sin(tt * 4 + k * 2.1) * 162 * s, 3.5, 0, 7); ctx.fill(); }
+  if (state === "thinking") for (let k = 0; k < 3; k++) { ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(cx + Math.cos(tt * 4 + k * 2.1) * 162 * s, cy + Math.sin(tt * 4 + k * 2.1) * 162 * s, 3.5, 0, 7); ctx.fill(); }
   // horns
-  ctx.fillStyle = "#1a0b0d";
+  ctx.fillStyle = "#2b2b2b";
   [[-1], [1]].forEach(([d]) => { ctx.beginPath(); ctx.moveTo(cx + d * 55 * s, cy - 85 * s); ctx.quadraticCurveTo(cx + d * 130 * s, cy - 150 * s, cx + d * 95 * s, cy - 205 * s); ctx.quadraticCurveTo(cx + d * 105 * s, cy - 140 * s, cx + d * 30 * s, cy - 95 * s); ctx.fill(); });
   // head
-  const hg = ctx.createLinearGradient(0, cy - 120 * s, 0, cy + 130 * s); hg.addColorStop(0, "#2b1013"); hg.addColorStop(1, "#120607");
+  const hg = ctx.createLinearGradient(0, cy - 120 * s, 0, cy + 130 * s); hg.addColorStop(0, "#333"); hg.addColorStop(1, "#111");
   ctx.fillStyle = hg; ctx.beginPath();
   ctx.moveTo(cx, cy - 115 * s); ctx.bezierCurveTo(cx + 115 * s, cy - 110 * s, cx + 110 * s, cy + 40 * s, cx + 60 * s, cy + 95 * s);
   ctx.quadraticCurveTo(cx, cy + (135 + amp * 18) * s, cx - 60 * s, cy + 95 * s); ctx.bezierCurveTo(cx - 110 * s, cy + 40 * s, cx - 115 * s, cy - 110 * s, cx, cy - 115 * s); ctx.fill();
-  ctx.strokeStyle = "rgba(255,45,63,.25)"; ctx.stroke();
+  ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.stroke();
   // brows
-  ctx.strokeStyle = "#ff2d3f"; ctx.lineWidth = 3 * s; ctx.lineCap = "round";
+  ctx.strokeStyle = "#e8e8e8"; ctx.lineWidth = 3 * s; ctx.lineCap = "round";
   [[-1], [1]].forEach(([d]) => { ctx.beginPath(); ctx.moveTo(cx + d * 70 * s, cy - 48 * s); ctx.lineTo(cx + d * 22 * s, cy - 30 * s); ctx.stroke(); });
   // eyes (fire)
   const gx = mouse.x * 10 * s, gy = mouse.y * 6 * s;
   [[-1], [1]].forEach(([d]) => {
     const ex = cx + d * 45 * s + gx, ey = cy - 12 * s + gy, flick = 1 + 0.08 * Math.sin(tt * 20 + d) + (state === "speaking" ? amp * 0.25 : 0);
     const eg = ctx.createRadialGradient(ex, ey, 1, ex, ey, 34 * s * flick);
-    eg.addColorStop(0, "#fff6d0"); eg.addColorStop(0.18, "#ffb020"); eg.addColorStop(0.45, "rgba(255,45,63,.85)"); eg.addColorStop(1, "rgba(255,45,63,0)");
+    eg.addColorStop(0, "#ffffff"); eg.addColorStop(0.2, "#f0f0f0"); eg.addColorStop(0.45, "rgba(200,200,200,.75)"); eg.addColorStop(1, "rgba(200,200,200,0)");
     ctx.fillStyle = eg; ctx.beginPath(); ctx.ellipse(ex, ey, 34 * s * flick, 20 * s * flick, d * -0.25, 0, 7); ctx.fill();
-    ctx.fillStyle = "#1a0505"; ctx.beginPath(); ctx.ellipse(ex, ey, 2.5 * s, 8 * s, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = "#000"; ctx.beginPath(); ctx.ellipse(ex, ey, 2.5 * s, 8 * s, 0, 0, 7); ctx.fill();
   });
   // mouth
   const mo = 6 + amp * 30;
-  ctx.fillStyle = "#050202"; ctx.beginPath();
+  ctx.fillStyle = "#000"; ctx.beginPath();
   ctx.moveTo(cx - 42 * s, cy + 52 * s); ctx.quadraticCurveTo(cx, cy + (52 + mo * 1.6) * s, cx + 42 * s, cy + 52 * s); ctx.quadraticCurveTo(cx, cy + (48 + mo * 0.2) * s, cx - 42 * s, cy + 52 * s); ctx.fill();
-  ctx.fillStyle = `rgba(255,120,40,${0.2 + amp * 0.6})`; ctx.beginPath(); ctx.ellipse(cx, cy + (56 + mo * 0.6) * s, 20 * s, Math.max(1, mo * 0.4) * s, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = `rgba(255,255,255,${0.12 + amp * 0.5})`; ctx.beginPath(); ctx.ellipse(cx, cy + (56 + mo * 0.6) * s, 20 * s, Math.max(1, mo * 0.4) * s, 0, 0, 7); ctx.fill();
   // fangs
-  ctx.fillStyle = "#e9e2d8";
+  ctx.fillStyle = "#f2f2f2";
   [[-1], [1]].forEach(([d]) => { ctx.beginPath(); ctx.moveTo(cx + d * 22 * s, cy + 53 * s); ctx.lineTo(cx + d * 15 * s, cy + 53 * s); ctx.lineTo(cx + d * 18.5 * s, cy + (63 + amp * 4) * s); ctx.fill(); });
   // sparks
   sparks.forEach(p => {
     if (p.life <= 0) { p.x = cx + (Math.random() - 0.5) * 240 * s; p.y = cy + 120 * s; p.vy = -0.6 - Math.random() * (1.2 + amp * 2); p.life = 1; }
     p.y += p.vy; p.x += Math.sin(tt * 3 + p.y * 0.05) * 0.4; p.life -= 0.008 + amp * 0.01;
-    ctx.fillStyle = `rgba(255,${80 + Math.random() * 80},40,${p.life * 0.6})`; ctx.fillRect(p.x, p.y, 2, 2);
+    ctx.fillStyle = `rgba(255,255,255,${p.life * 0.5})`; ctx.fillRect(p.x, p.y, 2, 2);
   });
   // audio bars
   const bars = 32;
   for (let i = 0; i < bars; i++) {
     const v = state === "speaking" ? Math.abs(Math.sin(tt * 9 + i * 0.6)) * amp : 0.04;
-    ctx.fillStyle = `rgba(255,45,63,${0.35 + v})`; const bh = 4 + v * 40;
+    ctx.fillStyle = `rgba(255,255,255,${0.3 + v})`; const bh = 4 + v * 40;
     ctx.fillRect(w / 2 - bars * 5 + i * 10, h - 12 - bh, 6, bh);
   }
   requestAnimationFrame(drawDemon);

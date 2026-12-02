@@ -39,7 +39,7 @@ function synth() {
 
 function heat(ctx, x, y, w, h, v) {
   const a = Math.max(0, Math.min(1, v));
-  ctx.fillStyle = a < 0.5 ? `rgba(${Math.round(60 + a * 300)},${Math.round(10 + a * 40)},${Math.round(20 + a * 50)},${0.25 + a})` : `rgba(255,${Math.round(45 + (a - 0.5) * 300)},${Math.round(63 + (a - 0.5) * 200)},1)`;
+  const g = Math.round(250 - a * 235); ctx.fillStyle = `rgb(${g},${g},${g})`;
   ctx.fillRect(x, y, w + 0.6, h + 0.6);
 }
 
@@ -48,11 +48,11 @@ function render(progress) {
   const n = out.length, cut = Math.floor(n * progress);
   // waveform
   let c = hidpi($("#wave"), 3.2), ctx = c.ctx;
-  ctx.clearRect(0, 0, c.w, c.h); ctx.strokeStyle = "rgba(255,255,255,.08)"; ctx.beginPath(); ctx.moveTo(0, c.h / 2); ctx.lineTo(c.w, c.h / 2); ctx.stroke();
+  ctx.clearRect(0, 0, c.w, c.h); ctx.strokeStyle = "rgba(0,0,0,.08)"; ctx.beginPath(); ctx.moveTo(0, c.h / 2); ctx.lineTo(c.w, c.h / 2); ctx.stroke();
   ctx.strokeStyle = RED; ctx.lineWidth = 1; ctx.beginPath();
   for (let i = 0; i < cut; i++) { const x = (i / n) * c.w, y = c.h / 2 - out[i] * c.h * 0.45; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
   ctx.stroke();
-  ctx.fillStyle = "#fff"; ctx.fillRect((cut / n) * c.w, 0, 1.5, c.h);
+  ctx.fillStyle = "#888"; ctx.fillRect((cut / n) * c.w, 0, 1.5, c.h);
   $("#wfMeta").textContent = `${emo.toLowerCase()} · mean f0 ≈ ${Math.round(f0s.reduce((a, b) => a + b) / n)} Hz`;
   // mel spectrogram 64 x 40
   c = hidpi($("#mel"), 3.2); ctx = c.ctx; ctx.clearRect(0, 0, c.w, c.h);
@@ -78,7 +78,7 @@ function render(progress) {
   ctx.beginPath(); ctx.moveTo(0, c.h);
   for (let i = 0; i < cut; i += 4) ctx.lineTo((i / n) * c.w, c.h - env[i] * c.h * 0.9);
   ctx.lineTo((cut / n) * c.w, c.h); ctx.closePath();
-  const g = ctx.createLinearGradient(0, 0, 0, c.h); g.addColorStop(0, "rgba(255,45,63,.8)"); g.addColorStop(1, "rgba(255,45,63,.05)");
+  const g = ctx.createLinearGradient(0, 0, 0, c.h); g.addColorStop(0, "rgba(0,0,0,.8)"); g.addColorStop(1, "rgba(0,0,0,.05)");
   ctx.fillStyle = g; ctx.fill();
 }
 

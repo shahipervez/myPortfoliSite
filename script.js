@@ -125,16 +125,16 @@ $("#year").textContent = new Date().getFullYear();
       for (let j = i + 1; j < nodes.length; j++) {
         const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
         if (d < 130) {
-          ctx.strokeStyle = `rgba(255,45,63,${(1 - d / 130) * .35})`;
+          ctx.strokeStyle = `rgba(0,0,0,${(1 - d / 130) * .35})`;
           ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
       const n = nodes[i], dm = Math.hypot(n.x - mouse.x, n.y - mouse.y);
       if (dm < 180) {
-        ctx.strokeStyle = `rgba(255,255,255,${(1 - dm / 180) * .25})`;
+        ctx.strokeStyle = `rgba(0,0,0,${(1 - dm / 180) * .25})`;
         ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
       }
-      ctx.fillStyle = dm < 180 ? "#ff2d3f" : "rgba(255,90,100,.7)";
+      ctx.fillStyle = dm < 180 ? "#111111" : "rgba(0,0,0,.45)";
       ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
     }
     requestAnimationFrame(draw);

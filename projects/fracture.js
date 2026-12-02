@@ -32,11 +32,12 @@ const CMS = {
 const cmNames = Object.keys(CMS);
 seg($("#cmSeg"), cmNames, i => {
   const m = CMS[cmNames[i]], tot = m[0][0] + m[0][1];
-  const shade = (v, row) => `rgba(255,45,63,${0.12 + 0.75 * (v / (m[row][0] + m[row][1]))})`;
+  const al = (v, row) => 0.06 + 0.84 * (v / (m[row][0] + m[row][1]));
+  const shade = (v, row) => `background:rgba(0,0,0,${al(v, row)});color:${al(v, row) > 0.45 ? '#fff' : '#111'}`;
   $("#cm").innerHTML = `
     <div></div><div class="h">predicted<br>normal</div><div class="h">predicted<br>fracture</div>
-    <div class="h">true<br>normal</div><div class="c" style="background:${shade(m[0][0], 0)}">${fmt(m[0][0])}<small>correct</small></div><div class="c" style="background:${shade(m[0][1], 0)}">${fmt(m[0][1])}<small>false alarm</small></div>
-    <div class="h">true<br>fracture</div><div class="c" style="background:${shade(m[1][0], 1)}">${fmt(m[1][0])}<small>missed</small></div><div class="c" style="background:${shade(m[1][1], 1)}">${fmt(m[1][1])}<small>caught</small></div>`;
+    <div class="h">true<br>normal</div><div class="c" style="${shade(m[0][0], 0)}">${fmt(m[0][0])}<small>correct</small></div><div class="c" style="${shade(m[0][1], 0)}">${fmt(m[0][1])}<small>false alarm</small></div>
+    <div class="h">true<br>fracture</div><div class="c" style="${shade(m[1][0], 1)}">${fmt(m[1][0])}<small>missed</small></div><div class="c" style="${shade(m[1][1], 1)}">${fmt(m[1][1])}<small>caught</small></div>`;
   const errs = m[0][1] + m[1][0];
   $("#cmNote").innerHTML = `<b>${errs}</b> errors out of ${fmt(tot + m[1][0] + m[1][1])} X-rays · sensitivity ${(m[1][1] / (m[1][0] + m[1][1]) * 100).toFixed(2)}% · specificity ${(m[0][0] / tot * 100).toFixed(2)}%`;
 }, 2);
@@ -50,7 +51,7 @@ const ROB = {
   Noise: [[0.982512, 0.520933, 0.499735, 0.486486], [0.985162, 0.985162, 0.984631, 0.984102]],
 };
 let corr = "Noise";
-const colorFor = v => (v > 0.95 ? "#22c55e" : v > 0.8 ? "#f59e0b" : RED);
+const colorFor = v => (v > 0.95 ? "#111" : v > 0.8 ? "#666" : "#9a9a9a");
 function updRob() {
   const s = +$("#sev").value; $("#sevVal").textContent = s;
   [["#gA", ROB[corr][0][s]], ["#gB", ROB[corr][1][s]]].forEach(([id, v]) => {
@@ -90,17 +91,17 @@ function drawLeak() {
     const mixed = pts.some(p => p.t) && pts.some(p => !p.t);
     if (mixed) {
       leaks++;
-      ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 1.3;
+      ctx.strokeStyle = "rgba(0,0,0,.85)"; ctx.lineWidth = 1.3;
       ctx.beginPath(); ctx.arc(cx, cy, Math.min(cw, rh) * 0.42, 0, 7); ctx.stroke();
     } else if (n > 1) {
-      ctx.strokeStyle = "rgba(255,255,255,.08)"; ctx.beginPath(); ctx.arc(cx, cy, Math.min(cw, rh) * 0.42, 0, 7); ctx.stroke();
+      ctx.strokeStyle = "rgba(0,0,0,.08)"; ctx.beginPath(); ctx.arc(cx, cy, Math.min(cw, rh) * 0.42, 0, 7); ctx.stroke();
     }
-    pts.forEach(p => { ctx.fillStyle = p.t ? RED : "#70a5fd"; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 7); ctx.fill(); });
+    pts.forEach(p => { ctx.fillStyle = p.t ? RED : "#b5b5b5"; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 7); ctx.fill(); });
   });
   const msg = mode === 0 ? `${leaks} groups leak into test` : "0 groups leak";
   ctx.font = "600 13px JetBrains Mono, monospace"; const tw = ctx.measureText(msg).width;
-  ctx.fillStyle = "rgba(10,10,11,.88)"; ctx.fillRect(w - tw - 20, h - 30, tw + 14, 24);
-  ctx.fillStyle = mode === 0 ? RED : "#22c55e"; ctx.textAlign = "right"; ctx.fillText(msg, w - 12, h - 13);
+  ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.fillRect(w - tw - 20, h - 30, tw + 14, 24);
+  ctx.fillStyle = mode === 0 ? RED : "#111111"; ctx.textAlign = "right"; ctx.fillText(msg, w - 12, h - 13);
 }
 seg($("#splitSeg"), ["Naive random split", "Leakage-audited split"], i => { mode = i; drawLeak(); }, 0);
 window.addEventListener("resize", drawLeak);

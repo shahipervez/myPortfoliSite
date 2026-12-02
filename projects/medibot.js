@@ -76,23 +76,23 @@ let query = null, nearest = [], pulse = 0;
 function draw() {
   ctx.clearRect(0, 0, W, H);
   ctx.font = "10px JetBrains Mono, monospace"; ctx.textAlign = "center";
-  CLUSTERS.forEach(c => { ctx.fillStyle = "rgba(154,154,163,.45)"; ctx.fillText(c.name, c.x, c.y - 40); });
+  CLUSTERS.forEach(c => { ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.fillText(c.name, c.x, c.y - 40); });
   for (const p of points) {
     const hit = nearest.includes(p);
-    ctx.fillStyle = hit ? "#ff2d3f" : "rgba(236,236,238,.28)";
+    ctx.fillStyle = hit ? "#111111" : "rgba(0,0,0,.28)";
     ctx.beginPath(); ctx.arc(p.x, p.y, hit ? 4.5 : 2.2, 0, 7); ctx.fill();
   }
   if (query) {
     for (const p of nearest) {
-      ctx.strokeStyle = "rgba(255,45,63,.75)"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2;
+      ctx.strokeStyle = "rgba(0,0,0,.75)"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(query.x, query.y); ctx.lineTo(p.x, p.y); ctx.stroke(); ctx.setLineDash([]);
     }
     pulse = (pulse + 0.05) % 1;
-    ctx.strokeStyle = `rgba(255,45,63,${1 - pulse})`; ctx.lineWidth = 2;
+    ctx.strokeStyle = `rgba(0,0,0,${1 - pulse})`; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(query.x, query.y, 7 + pulse * 18, 0, 7); ctx.stroke();
-    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(query.x, query.y, 5.5, 0, 7); ctx.fill();
-    ctx.fillStyle = "#ff2d3f"; ctx.beginPath(); ctx.arc(query.x, query.y, 3, 0, 7); ctx.fill();
-    ctx.fillStyle = "#fff"; ctx.fillText("your question", query.x, query.y + 22);
+    ctx.fillStyle = "#111"; ctx.beginPath(); ctx.arc(query.x, query.y, 5.5, 0, 7); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(query.x, query.y, 2.5, 0, 7); ctx.fill();
+    ctx.fillStyle = "#111"; ctx.fillText("your question", query.x, query.y + 22);
   }
   requestAnimationFrame(draw);
 }

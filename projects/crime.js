@@ -22,22 +22,22 @@
     ctx.font = "10px JetBrains Mono, monospace"; ctx.fillStyle = MUTED; ctx.textAlign = "right";
     for (let k = 0; k <= 4; k++) {
       const v = (maxV / 4) * k, yy = Y(v);
-      ctx.strokeStyle = "rgba(255,255,255,.06)"; ctx.beginPath(); ctx.moveTo(P.l, yy); ctx.lineTo(w - P.r, yy); ctx.stroke();
+      ctx.strokeStyle = "rgba(0,0,0,.06)"; ctx.beginPath(); ctx.moveTo(P.l, yy); ctx.lineTo(w - P.r, yy); ctx.stroke();
       ctx.fillText(v >= 1000 ? (v / 1000).toFixed(1) + "k" : Math.round(v), P.l - 6, yy + 3);
     }
     ctx.textAlign = "center";
     const labs = [...D.labels, ...D.future];
     for (let i = 0; i < nT; i += 6) ctx.fillText(labs[i].replace(" 20", " '"), X(i), h - 10);
     // forecast region
-    ctx.fillStyle = "rgba(255,45,63,.05)"; ctx.fillRect(X(nH - 1), P.t, X(nT - 1) - X(nH - 1), h - P.t - P.b);
+    ctx.fillStyle = "rgba(0,0,0,.05)"; ctx.fillRect(X(nH - 1), P.t, X(nT - 1) - X(nH - 1), h - P.t - P.b);
     // band
-    ctx.fillStyle = "rgba(255,45,63,.22)"; ctx.beginPath();
+    ctx.fillStyle = "rgba(0,0,0,.22)"; ctx.beginPath();
     ctx.moveTo(X(nH - 1), Y(y[nH - 1]));
     hi.forEach((v, k) => ctx.lineTo(X(nH + k), Y(v)));
     for (let k = lo.length - 1; k >= 0; k--) ctx.lineTo(X(nH + k), Y(lo[k]));
     ctx.closePath(); ctx.fill();
     // history
-    ctx.strokeStyle = "#ececee"; ctx.lineWidth = 1.8; ctx.beginPath();
+    ctx.strokeStyle = "#8f8f8f"; ctx.lineWidth = 1.8; ctx.beginPath();
     y.forEach((v, i) => (i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v)))); ctx.stroke();
     // forecast
     ctx.strokeStyle = RED; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]); ctx.beginPath();
@@ -45,13 +45,13 @@
     // hover
     if (hover >= 0) {
       const isF = hover >= nH, v = isF ? f[hover - nH] : y[hover];
-      ctx.strokeStyle = "rgba(255,255,255,.3)"; ctx.beginPath(); ctx.moveTo(X(hover), P.t); ctx.lineTo(X(hover), h - P.b); ctx.stroke();
-      ctx.fillStyle = isF ? RED : "#fff"; ctx.beginPath(); ctx.arc(X(hover), Y(v), 4.5, 0, 7); ctx.fill();
+      ctx.strokeStyle = "rgba(0,0,0,.3)"; ctx.beginPath(); ctx.moveTo(X(hover), P.t); ctx.lineTo(X(hover), h - P.b); ctx.stroke();
+      ctx.fillStyle = isF ? RED : "#8f8f8f"; ctx.beginPath(); ctx.arc(X(hover), Y(v), 4.5, 0, 7); ctx.fill();
       const txt = `${labs[hover]} · ${isF ? "forecast " : ""}${Math.round(v).toLocaleString()}`;
       ctx.font = "600 12px JetBrains Mono, monospace"; const tw = ctx.measureText(txt).width + 16;
       const bx = Math.min(Math.max(X(hover) - tw / 2, P.l), w - P.r - tw);
-      ctx.fillStyle = "rgba(20,20,22,.95)"; ctx.fillRect(bx, P.t + 2, tw, 24);
-      ctx.fillStyle = isF ? RED : "#fff"; ctx.textAlign = "left"; ctx.fillText(txt, bx + 8, P.t + 18);
+      ctx.fillStyle = "rgba(255,255,255,.97)"; ctx.fillRect(bx, P.t + 2, tw, 24);
+      ctx.strokeStyle = "#d0d0d0"; ctx.strokeRect(bx, P.t + 2, tw, 24); ctx.fillStyle = "#111"; ctx.textAlign = "left"; ctx.fillText(txt, bx + 8, P.t + 18);
     }
     // KPIs
     const sum = a => a.reduce((p, c) => p + c, 0);
@@ -90,9 +90,9 @@
     v.forEach((val, i) => {
       const bh = (val / mx) * (h - P.t - P.b), x = P.l + i * bw + bw * 0.18, yy = h - P.b - bh;
       const g = ctx.createLinearGradient(0, yy, 0, h - P.b);
-      g.addColorStop(0, i === peak ? RED : "#5a5a63"); g.addColorStop(1, i === peak ? RED2 : "#2a2a2f");
+      g.addColorStop(0, i === peak ? RED : "#bdbdbd"); g.addColorStop(1, i === peak ? RED2 : "#e4e4e4");
       ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, yy, bw * 0.64, bh, 6) : ctx.rect(x, yy, bw * 0.64, bh); ctx.fill();
-      ctx.fillStyle = i === peak ? RED : "#ececee"; ctx.fillText(val >= 10000 ? (val / 1000).toFixed(0) + "k" : fmt(val), x + bw * 0.32, yy - 6);
+      ctx.fillStyle = i === peak ? RED : "#111111"; ctx.fillText(val >= 10000 ? (val / 1000).toFixed(0) + "k" : fmt(val), x + bw * 0.32, yy - 6);
       ctx.fillStyle = MUTED; ctx.fillText(D.years[i], x + bw * 0.32, h - 8);
     });
   }
@@ -114,11 +114,11 @@
     const cs = Math.max(3, (w / ((LON[1] - LON[0]) * 10)) * 0.9);
     for (const [k, n] of cells) {
       const [la, lo] = k.split(",").map(Number);
-      const a = Math.min(1, 0.18 + Math.log1p(n) / 5);
-      ctx.fillStyle = `rgba(255,45,63,${a})`; ctx.fillRect(sx(lo) - cs / 2, sy(la) - cs / 2, cs, cs);
+      const a = Math.min(0.55, 0.08 + Math.log1p(n) / 9);
+      ctx.fillStyle = `rgba(0,0,0,${a})`; ctx.fillRect(sx(lo) - cs / 2, sy(la) - cs / 2, cs, cs);
     }
     for (const [yy, la, lo, n] of A.cells) if (yy === Y) {
-      ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = 1; ctx.strokeRect(sx(lo) - cs / 2, sy(la) - cs / 2, cs, cs);
+      ctx.strokeStyle = "#111"; ctx.lineWidth = 1.4; ctx.strokeRect(sx(lo) - cs / 2, sy(la) - cs / 2, cs, cs);
     }
     ctx.fillStyle = MUTED; ctx.font = "10px JetBrains Mono, monospace"; ctx.textAlign = "left";
     ctx.fillText("Dhaka ●", sx(903.9) + 4, sy(237.8) + 3);
