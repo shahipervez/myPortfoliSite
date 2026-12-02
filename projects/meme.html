@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bengali Political Meme Classification · Shahi Pervez Pulok</title>
+  <meta name="description" content="OCR-aware multimodal classification of Bengali political memes (IEEE QPAIN 2026)." />
+  <meta name="theme-color" content="#0e0e10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e10'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='800' font-size='28' fill='%23ff2d3f'%3ESP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="showcase.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="nav scrolled">
+    <a href="../index.html" class="logo">pulok<span>.ai</span></a>
+    <a href="../index.html#projects" class="back"><i class="fa-solid fa-arrow-left"></i> All projects</a>
+  </header>
+
+  <section class="sc-hero container">
+    <p class="eyebrow"><i class="fa-solid fa-image red"></i> Case study · Multimodal AI · IEEE QPAIN 2026</p>
+    <h1>Meme <span class="red">Decoder</span></h1>
+    <p class="lead">Bengali memes mix pictures with noisy, code-mixed Bangla-English text. This model <b>reads the text with OCR</b>, encodes it with <b>BERT</b>, looks at the image with <b>ResNet-152</b>, and fuses both to tell who a meme targets: religious, gender-based, political, or neutral.</p>
+    <div class="tags"><span>OCR</span><span>BERT</span><span>ResNet-152</span><span>Late fusion</span><span>PyTorch</span><span>PoliMemeDecode</span></div>
+    <div class="specs"><div><b>87%</b><span>accuracy</span></div><div><b>0.83</b><span>macro F1</span></div><div><b>2,903</b><span>training memes</span></div><div><b>4</b><span>target classes</span></div></div>
+  </section>
+
+  <section class="section container">
+    <div class="sec-head"><span class="sec-num mono">01</span><h2>Watch it <span class="red">read</span></h2></div>
+    <p class="hint"><i class="fa-solid fa-hand-pointer red"></i> Pick a meme and follow it through OCR, both encoders and the fusion layer.</p>
+    
+    <div class="grid2">
+      <div class="panel">
+        <h3><i class="fa-solid fa-images"></i> Sample memes</h3>
+        <p class="sub">Simple stand-in memes made for this demo, not items from the dataset.</p>
+        <div class="seg" id="memeSeg"></div>
+        <div class="memebox" id="memebox"><div class="meme-art" id="memeArt"></div><div class="meme-cap" id="memeCap"></div><div class="scan" id="scan"></div></div>
+      </div>
+      <div class="panel">
+        <ol class="steps" id="msteps" style="grid-template-columns:repeat(2,1fr)"></ol>
+        <div class="viz mt">
+          <div class="viz-head mono"><span>// OCR text</span><span id="ocrMeta" class="red"></span></div>
+          <div class="ocr mono" id="ocr">–</div>
+          <div class="viz-head mono"><span>// BERT tokens (max 40)</span></div>
+          <div class="toks" id="toks"></div>
+          <div class="grid2" style="gap:.6rem">
+            <div><div class="viz-head mono"><span>image · 2048-d</span></div><div class="vec" id="vImg"></div></div>
+            <div><div class="viz-head mono"><span>text · 768-d</span></div><div class="vec" id="vTxt"></div></div>
+          </div>
+          <div class="viz-head mono"><span>// fused 2816 → 512 → 4 classes</span></div>
+          <div class="hbars" id="mprob"></div>
+        </div>
+      </div>
+    </div>
+    <p class="note"><i class="fa-solid fa-circle-info"></i> Probabilities in this replay are illustrative; the published per-class results are below.</p>
+  </section>  <section class="section container">
+    <div class="sec-head"><span class="sec-num mono">02</span><h2>Per-class <span class="red">results</span></h2></div>
+    
+    
+    <div class="grid2">
+      <div class="panel">
+        <h3><i class="fa-solid fa-table"></i> Evaluation set</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr>
+          <tr><td>Religious</td><td>0.87</td><td>0.92</td><td>0.89</td><td>150</td></tr>
+          <tr><td>Gender-based</td><td>0.84</td><td>0.78</td><td>0.81</td><td>120</td></tr>
+          <tr><td>Neutral</td><td>0.91</td><td>0.95</td><td>0.93</td><td>250</td></tr>
+          <tr><td>Political</td><td>0.88</td><td>0.82</td><td>0.85</td><td>72</td></tr>
+          <tr class="me"><td>Overall</td><td colspan="2">accuracy 0.87</td><td>macro 0.83</td><td></td></tr>
+        </table></div>
+      </div>
+      <div class="panel">
+        <h3><i class="fa-solid fa-lightbulb"></i> Why multimodal wins</h3>
+        <p class="sub">Text alone misses visual cues; images alone miss the joke.</p>
+        <div class="hbars" id="whyBars"></div>
+        <p class="caption">Religious and political memes carry strong visual signals (symbols, logos, public figures) plus explicit text, so they benefit most from fusion. The paper reports the multimodal model beating single-modality baselines on accuracy and macro F1.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="arch">
+    <div class="sec-head"><span class="sec-num mono">03</span><h2>How it's <span class="red">built</span></h2></div>
+    <div class="lane"><h3><i class="fa-solid fa-database red"></i> Phase 1 · Prepare <small>(dataset)</small></h3><div class="flow"><div class="node"><i class="fa-solid fa-images"></i><b>PoliMemeDecode</b><span>2,903 train · 400 test memes</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-font"></i><b>OCR</b><span>extracts Bangla-English caption text</span></div><div class="arrow"></div><div class="node hot"><i class="fa-solid fa-broom"></i><b>Clean + tokenize</b><span>normalise, pad/truncate to 40 tokens</span></div></div></div>
+<div class="lane"><h3><i class="fa-solid fa-bolt red"></i> Phase 2 · Classify <small>(every meme)</small></h3><div class="flow"><div class="node"><i class="fa-solid fa-image"></i><b>ResNet-152</b><span>image → 2048-d</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-align-left"></i><b>BERT</b><span>OCR text → 768-d</span></div><div class="arrow"></div><div class="node hot"><i class="fa-solid fa-link"></i><b>Fusion layer</b><span>2816 → 512, ReLU</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-tags"></i><b>Softmax</b><span>Religious · Gender · Neutral · Political</span></div></div></div>
+    <div class="cards3"><article class="skill-card"><i class="fa-solid fa-font ic"></i><h3>OCR-aware</h3><p>Treating the caption as its own modality lets the model read satire that the picture alone would not reveal.</p></article><article class="skill-card"><i class="fa-solid fa-code-merge ic"></i><h3>Simple, strong fusion</h3><p>Concatenating the two embeddings and learning a joint projection keeps the model small and fast.</p></article><article class="skill-card"><i class="fa-solid fa-scale-balanced ic"></i><h3>Responsible by design</h3><p>The goal is to understand who memes target, which supports moderation research on code-mixed Bengali content.</p></article></div>
+  </section>
+
+  <section class="section container">
+    <div class="contact">
+      <div>
+        <span class="sec-num mono"><i class="fa-solid fa-lock"></i> source code</span>
+        <h2>Want to see the <span class="red">code</span>?</h2>
+        <p>The implementation is private. Recruiters and collaborators can request access, and I am happy to walk through it on a call.</p>
+      </div>
+      <div class="cta-col">
+        <a class="btn btn-red" href="mailto:shahipervezpulok@gmail.com?subject=Code%20access%20request%3A%20Bengali%20Political%20Meme%20Classification"><i class="fa-solid fa-key"></i> Request code access</a>
+        <a class="btn btn-ghost" href="../index.html#projects"><i class="fa-solid fa-grip"></i> More projects</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Shahi Pervez Pulok · Bengali Political Meme Classification</p>
+    <a href="#" class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+  </footer>
+  <script src="common.js"></script><script src="meme.js"></script>
+</body>
+</html>

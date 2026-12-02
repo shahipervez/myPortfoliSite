@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crime Forecasting Bangladesh · Shahi Pervez Pulok</title>
+  <meta name="description" content="Interactive exploration and forecasting of Bangladesh crime statistics (PECCII 2026)." />
+  <meta name="theme-color" content="#0e0e10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e10'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='800' font-size='28' fill='%23ff2d3f'%3ESP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="showcase.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="nav scrolled">
+    <a href="../index.html" class="logo">pulok<span>.ai</span></a>
+    <a href="../index.html#projects" class="back"><i class="fa-solid fa-arrow-left"></i> All projects</a>
+  </header>
+
+  <section class="sc-hero container">
+    <p class="eyebrow"><i class="fa-solid fa-chart-line red"></i> Case study · Data science · PECCII 2026</p>
+    <h1>Crime <span class="red">Forecasting</span> · BD</h1>
+    <p class="lead">Real police-unit crime statistics for Bangladesh, cleaned and turned into an explorer. Pick any unit and crime type to see the <b>monthly trend from 2020 to 2025</b> and a <b>12-month forecast</b> with an uncertainty band.</p>
+    <div class="tags"><span>Python</span><span>Pandas</span><span>Time series</span><span>Exponential smoothing</span><span>scikit-learn</span><span>EDA</span></div>
+    <div class="specs"><div><b>65</b><span>months · Jan 2020 → May 2025</span></div><div><b>17</b><span>police units</span></div><div><b>9</b><span>years of annual data</span></div><div><b>13,383</b><span>conflict events mapped</span></div></div>
+  </section>
+
+  <section class="section container">
+    <div class="sec-head"><span class="sec-num mono">01</span><h2>Explore &amp; <span class="red">forecast</span></h2></div>
+    <p class="hint"><i class="fa-solid fa-hand-pointer red"></i> Choose a unit and a crime type. Hover the chart for exact values.</p>
+    
+    <div class="panel">
+      <div class="ctrl">
+        <label>Police unit <select class="sel" id="unit"></select></label>
+        <label>Crime type <select class="sel" id="ctype"></select></label>
+      </div>
+      <div class="kpis" id="ckpis"></div>
+      <canvas class="cv mt" id="ts" aria-label="Monthly crime chart with forecast"></canvas>
+      <div class="legend"><span><i style="background:#ececee"></i>recorded cases</span><span><i style="background:#ff2d3f"></i>12-month forecast</span><span><i style="background:rgba(255,45,63,.3);height:10px"></i>80% band</span></div>
+    </div>
+    <p class="note"><i class="fa-solid fa-circle-info"></i> Forecasts on this page are computed with Holt-Winters exponential smoothing (log scale, damped trend, 12-month seasonality) for illustration; the paper compares several ML models.</p>
+  </section>  <section class="section container">
+    <div class="sec-head"><span class="sec-num mono">02</span><h2>Where and <span class="red">how long</span></h2></div>
+    <p class="hint"><i class="fa-solid fa-hand-pointer red"></i> Press play to watch events year by year.</p>
+    
+    <div class="grid2">
+      <div class="panel">
+        <h3><i class="fa-solid fa-ranking-star"></i> Busiest units · last 12 months</h3>
+        <p class="sub">Total recorded cases, Jun 2024 – May 2025.</p>
+        <div class="hbars" id="rank"></div>
+      </div>
+      <div class="panel">
+        <h3><i class="fa-solid fa-map-location-dot"></i> Conflict events map</h3>
+        <p class="sub">ACLED political-violence events in Bangladesh, aggregated to a 0.1° grid.</p>
+        <div class="ctrl"><button class="btn btn-ghost small" id="play"><i class="fa-solid fa-play"></i> Play</button>
+          <input type="range" class="rng" id="yr" min="0" max="0" value="0" style="flex:1" /><b class="mono red" id="yrLab"></b></div>
+        <canvas class="cv" id="map" aria-label="Map of events"></canvas>
+        <p class="caption" id="mapNote"></p>
+      </div>
+    </div>
+    <div class="panel mt">
+      <h3><i class="fa-solid fa-calendar"></i> The long view · 2010 – 2018</h3>
+      <p class="sub">Annual totals across all units. (The 2019 file holds only about one month, so it is left out.)</p>
+      <div class="seg" id="ySeg"></div>
+      <canvas class="cv" id="yearly"></canvas>
+    </div>
+  </section>
+
+  <section class="section container" id="arch">
+    <div class="sec-head"><span class="sec-num mono">03</span><h2>How it's <span class="red">built</span></h2></div>
+    <div class="lane"><h3><i class="fa-solid fa-database red"></i> Phase 1 · Data <small>(cleaning)</small></h3><div class="flow"><div class="node"><i class="fa-solid fa-file-csv"></i><b>Unit-wise statistics</b><span>monthly 2020–25 · annual 2010–19</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-broom"></i><b>Clean</b><span>numeric repair · unit-name harmonising · gaps</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-map"></i><b>ACLED events</b><span>2001–2021 geo-tagged incidents</span></div><div class="arrow"></div><div class="node hot"><i class="fa-solid fa-magnifying-glass-chart"></i><b>EDA</b><span>trends, seasonality, hotspots</span></div></div></div>
+<div class="lane"><h3><i class="fa-solid fa-bolt red"></i> Phase 2 · Forecast <small>(per unit & crime)</small></h3><div class="flow"><div class="node"><i class="fa-solid fa-table-columns"></i><b>Feature build</b><span>lags, month, unit, crime type</span></div><div class="arrow"></div><div class="node hot"><i class="fa-solid fa-brain"></i><b>ML models</b><span>trained and compared on held-out months</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-chart-line"></i><b>Forecast</b><span>next months with uncertainty</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-bullhorn"></i><b>Insights</b><span>where and when to focus resources</span></div></div></div>
+    <div class="cards3"><article class="skill-card"><i class="fa-solid fa-filter ic"></i><h3>Real, messy data</h3><p>Thousands separators, typos in unit names and a partial year had to be found and fixed before any modelling.</p></article><article class="skill-card"><i class="fa-solid fa-calendar-days ic"></i><h3>Seasonality matters</h3><p>Many crime types rise and fall in a yearly rhythm, so forecasts model a 12-month season explicitly.</p></article><article class="skill-card"><i class="fa-solid fa-people-group ic"></i><h3>For decision makers</h3><p>The goal is planning support: which unit, which crime, which months need attention.</p></article></div>
+  </section>
+
+  <section class="section container">
+    <div class="contact">
+      <div>
+        <span class="sec-num mono"><i class="fa-solid fa-lock"></i> source code</span>
+        <h2>Want to see the <span class="red">code</span>?</h2>
+        <p>The notebooks and models are private. Recruiters and collaborators can request access, and I am happy to walk through the analysis on a call.</p>
+      </div>
+      <div class="cta-col">
+        <a class="btn btn-red" href="mailto:shahipervezpulok@gmail.com?subject=Code%20access%20request%3A%20Crime%20Forecasting%20Bangladesh"><i class="fa-solid fa-key"></i> Request code access</a>
+        <a class="btn btn-ghost" href="../index.html#projects"><i class="fa-solid fa-grip"></i> More projects</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Shahi Pervez Pulok · Crime Forecasting Bangladesh</p>
+    <a href="#" class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+  </footer>
+  <script src="common.js"></script><script src="crime.js"></script>
+</body>
+</html>

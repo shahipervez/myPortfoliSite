@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Customer Churn Analysis · Shahi Pervez Pulok</title>
+  <meta name="description" content="Interactive bank customer churn dashboard rebuilt from a Power BI project." />
+  <meta name="theme-color" content="#0e0e10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e10'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='800' font-size='28' fill='%23ff2d3f'%3ESP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="showcase.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="nav scrolled">
+    <a href="../index.html" class="logo">pulok<span>.ai</span></a>
+    <a href="../index.html#projects" class="back"><i class="fa-solid fa-arrow-left"></i> All projects</a>
+  </header>
+
+  <section class="sc-hero container">
+    <p class="eyebrow"><i class="fa-solid fa-users red"></i> Case study · Data analytics · Power BI</p>
+    <h1>Customer <span class="red">Churn</span></h1>
+    <p class="lead">Why do bank customers leave? My Power BI dashboard, rebuilt for the web on the <b>same 10,000 customers</b>. Filter by country, gender, activity or product and every chart updates instantly.</p>
+    <div class="tags"><span>Power BI</span><span>Power Query</span><span>DAX</span><span>Data cleaning</span><span>Segmentation</span><span>Storytelling</span></div>
+    <div class="specs"><div><b>10,000</b><span>bank customers</span></div><div><b>20.4%</b><span>overall churn rate</span></div><div><b>3</b><span>countries</span></div><div><b>8</b><span>customer dimensions</span></div></div>
+  </section>
+
+  <section class="section container">
+    <div class="sec-head"><span class="sec-num mono">01</span><h2>Live <span class="red">dashboard</span></h2></div>
+    <p class="hint"><i class="fa-solid fa-hand-pointer red"></i> Use the filters. Red bars mark the segment with the highest churn.</p>
+    
+    <div class="panel">
+      <div class="ctrl" id="filters"></div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <div class="grid3 mt" id="charts"></div>
+  </section>  <section class="section container">
+    <div class="sec-head"><span class="sec-num mono">02</span><h2>What the data <span class="red">says</span></h2></div>
+    
+    
+    <div class="grid3">
+      <article class="skill-card"><i class="fa-solid fa-flag ic"></i><h3>Germany is the outlier</h3><p>32.4% of German customers churned, about twice the rate in France (16.2%) or Spain (16.7%).</p></article>
+      <article class="skill-card"><i class="fa-solid fa-person-walking-arrow-right ic"></i><h3>Inactive customers leave</h3><p>Inactive members churn at 26.9% versus 14.3% for active ones. Engagement campaigns are the cheapest lever.</p></article>
+      <article class="skill-card"><i class="fa-solid fa-user-clock ic"></i><h3>Mid-life is the risk zone</h3><p>Customers aged 51–60 churn at 56.2%, and 41–50 at 34.0%, far above the 7.6% for 21–30.</p></article>
+      <article class="skill-card"><i class="fa-solid fa-boxes-stacked ic"></i><h3>More products, more churn</h3><p>Two products is the sweet spot (7.6%). Customers on product tier 3 or 4 churn at 82.7% and 100%.</p></article>
+      <article class="skill-card"><i class="fa-solid fa-venus-mars ic"></i><h3>A gender gap</h3><p>Women churn at 25.1% versus 16.5% for men, worth a closer look at product fit and service.</p></article>
+      <article class="skill-card"><i class="fa-solid fa-credit-card ic"></i><h3>Cards don't matter</h3><p>Owning a credit card barely changes churn (20.2% vs 20.8%), so it is not a retention tool on its own.</p></article>
+    </div>
+  </section>
+
+  <section class="section container" id="arch">
+    <div class="sec-head"><span class="sec-num mono">03</span><h2>How it's <span class="red">built</span></h2></div>
+    <div class="lane"><h3><i class="fa-solid fa-diagram-project red"></i> Pipeline <small>(Power BI)</small></h3><div class="flow"><div class="node"><i class="fa-solid fa-file-excel"></i><b>Raw customer data</b><span>10,000 rows, 3 countries</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-broom"></i><b>Power Query</b><span>cleaning, types, grouping tables</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-object-group"></i><b>Segments</b><span>age, credit-score and balance bands</span></div><div class="arrow"></div><div class="node hot"><i class="fa-solid fa-calculator"></i><b>DAX measures</b><span>churn rate, targets, min / max</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-chart-pie"></i><b>Dashboard</b><span>interactive visuals for decisions</span></div></div></div>
+    <div class="cards3"><article class="skill-card"><i class="fa-solid fa-wand-magic-sparkles ic"></i><h3>Clean first</h3><p>Grouping tables for age, credit score and balance turn raw numbers into segments managers understand.</p></article><article class="skill-card"><i class="fa-solid fa-hand-pointer ic"></i><h3>Interactive</h3><p>Cross-filtering lets anyone ask their own question instead of reading a static report.</p></article><article class="skill-card"><i class="fa-solid fa-bullseye ic"></i><h3>Actionable</h3><p>Each insight points to a lever: re-engage inactive users, review German pricing, rethink multi-product bundles.</p></article></div>
+  </section>
+
+  <section class="section container">
+    <div class="contact">
+      <div>
+        <span class="sec-num mono"><i class="fa-solid fa-lock"></i> source code</span>
+        <h2>Want to see the <span class="red">code</span>?</h2>
+        <p>The original .pbix file is private. Recruiters can request it, and I am happy to walk through the DAX and modelling on a call.</p>
+      </div>
+      <div class="cta-col">
+        <a class="btn btn-red" href="mailto:shahipervezpulok@gmail.com?subject=Code%20access%20request%3A%20Bank%20Customer%20Churn%20Analysis"><i class="fa-solid fa-key"></i> Request code access</a>
+        <a class="btn btn-ghost" href="../index.html#projects"><i class="fa-solid fa-grip"></i> More projects</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Shahi Pervez Pulok · Bank Customer Churn Analysis</p>
+    <a href="#" class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+  </footer>
+  <script src="common.js"></script><script src="churn.js"></script>
+</body>
+</html>

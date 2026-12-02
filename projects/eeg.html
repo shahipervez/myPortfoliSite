@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interpretable Seizure Detection EEG · Shahi Pervez Pulok</title>
+  <meta name="description" content="Interpretable epileptic seizure detection from scalp EEG with SHAP explanations." />
+  <meta name="theme-color" content="#0e0e10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e10'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='800' font-size='28' fill='%23ff2d3f'%3ESP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="showcase.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="nav scrolled">
+    <a href="../index.html" class="logo">pulok<span>.ai</span></a>
+    <a href="../index.html#projects" class="back"><i class="fa-solid fa-arrow-left"></i> All projects</a>
+  </header>
+
+  <section class="sc-hero container">
+    <p class="eyebrow"><i class="fa-solid fa-heart-pulse red"></i> Case study · Biosignals · Explainable AI</p>
+    <h1>Seizure <span class="red">Detection</span> · EEG</h1>
+    <p class="lead">Reading hours of EEG by hand is slow and error-prone. This framework slices scalp EEG into <b>6-second windows</b>, extracts <b>936 time, frequency and wavelet features</b>, and flags seizures with a stacked tree ensemble, then uses <b>SHAP</b> to show which channels and features drove each alarm.</p>
+    <div class="tags"><span>CHB-MIT</span><span>MNE / SciPy</span><span>Wavelets</span><span>Random Forest</span><span>XGBoost</span><span>LightGBM</span><span>SHAP</span></div>
+    <div class="specs"><div><b>24 ch</b><span>scalp EEG at 256 Hz</span></div><div><b>936 → 200</b><span>features selected</span></div><div><b>0.96</b><span>recall (sensitivity)</span></div><div><b>0.979</b><span>AUROC</span></div></div>
+  </section>
+
+  <section class="section container">
+    <div class="sec-head"><span class="sec-num mono">01</span><h2>Live <span class="red">monitor</span></h2></div>
+    <p class="hint"><i class="fa-solid fa-hand-pointer red"></i> Press “Trigger seizure” and watch the probability and the SHAP explanation react.</p>
+    
+    <div class="panel">
+      <div class="ctrl" style="justify-content:space-between">
+        <div class="ctrl" style="margin:0">
+          <button class="btn btn-ghost small" id="eegPlay"><i class="fa-solid fa-pause"></i> Pause</button>
+          <button class="btn btn-red small" id="eegSeize"><i class="fa-solid fa-bolt"></i> Trigger seizure</button>
+        </div>
+        <div class="alarm" id="alarm"><i class="fa-solid fa-circle"></i> <span>monitoring</span></div>
+      </div>
+      <canvas class="cv" id="eeg" aria-label="Scrolling multichannel EEG"></canvas>
+      <div class="viz-head mono mt"><span>// ensemble seizure probability per 6-s window</span><span id="pNow" class="red"></span></div>
+      <canvas class="cv" id="prob"></canvas>
+      <div class="grid2 mt">
+        <div class="panel" style="background:var(--bg-2)">
+          <h3><i class="fa-solid fa-scale-unbalanced-flip"></i> SHAP · why this window?</h3>
+          <p class="sub" id="shapSub">Top feature contributions for the current window.</p>
+          <div class="hbars" id="shap"></div>
+        </div>
+        <div class="panel" style="background:var(--bg-2)">
+          <h3><i class="fa-solid fa-filter"></i> Preprocessing</h3>
+          <p class="sub">Applied to every window before features.</p>
+          <div class="hbars" id="prep"></div>
+        </div>
+      </div>
+    </div>
+    <p class="note"><i class="fa-solid fa-circle-info"></i> The EEG here is synthesised for the demo (no patient data is shown); the model results below are from the CHB-MIT experiments.</p>
+  </section>  <section class="section container">
+    <div class="sec-head"><span class="sec-num mono">02</span><h2>Model <span class="red">comparison</span></h2></div>
+    
+    
+    <div class="grid2">
+      <div class="panel">
+        <h3><i class="fa-solid fa-table"></i> CHB-MIT results</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <tr><th>Model</th><th>Recall</th><th>Precision</th><th>F1</th><th>AUROC</th></tr>
+          <tr><td>Logistic Regression</td><td>0.81</td><td>0.83</td><td>0.82</td><td>0.890</td></tr>
+          <tr><td>BiLSTM</td><td>0.84</td><td>0.82</td><td>0.85</td><td>0.900</td></tr>
+          <tr><td>LightGBM</td><td>0.95</td><td>0.95</td><td>0.96</td><td>0.959</td></tr>
+          <tr><td>Random Forest</td><td>0.95</td><td>0.97</td><td>0.96</td><td>0.970</td></tr>
+          <tr><td>XGBoost</td><td>0.96</td><td>0.96</td><td>0.97</td><td>0.979</td></tr>
+          <tr class="me"><td>Stacked ensemble (RF+XGB+LGB)</td><td>0.96</td><td>0.963</td><td>0.963</td><td>0.979</td></tr>
+        </table></div>
+      </div>
+      <div class="panel">
+        <h3><i class="fa-solid fa-chart-bar"></i> AUROC at a glance</h3>
+        <p class="sub">Tree ensembles beat both the linear model and the deep sequence model on these hand-crafted features.</p>
+        <div class="hbars" id="aucBars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="arch">
+    <div class="sec-head"><span class="sec-num mono">03</span><h2>How it's <span class="red">built</span></h2></div>
+    <div class="lane"><h3><i class="fa-solid fa-wave-square red"></i> Phase 1 · Signal <small>(per recording)</small></h3><div class="flow"><div class="node"><i class="fa-solid fa-brain"></i><b>CHB-MIT EEG</b><span>24 channels · 256 Hz · 10–20 system</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-scissors"></i><b>6-s windows</b><span>segmented, expert-labelled</span></div><div class="arrow"></div><div class="node hot"><i class="fa-solid fa-filter"></i><b>Clean</b><span>0.5–50 Hz band-pass · 60 Hz notch · z-score</span></div></div></div>
+<div class="lane"><h3><i class="fa-solid fa-bolt red"></i> Phase 2 · Detect & explain <small>(per window)</small></h3><div class="flow"><div class="node"><i class="fa-solid fa-list-ol"></i><b>936 features</b><span>39 per channel: time, spectral, wavelet</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-filter-circle-xmark"></i><b>Select 200</b><span>keep the most informative</span></div><div class="arrow"></div><div class="node hot"><i class="fa-solid fa-tree"></i><b>Stacked ensemble</b><span>Random Forest + XGBoost + LightGBM</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-scale-unbalanced-flip"></i><b>SHAP</b><span>global and per-alarm explanations</span></div></div></div>
+    <div class="cards3"><article class="skill-card"><i class="fa-solid fa-user-doctor ic"></i><h3>Built for clinicians</h3><p>An alarm without a reason is hard to trust. SHAP shows which channels and features fired, per window.</p></article><article class="skill-card"><i class="fa-solid fa-gauge-high ic"></i><h3>High sensitivity</h3><p>Missing a seizure is costlier than a false alarm, so recall (0.96) is the headline metric.</p></article><article class="skill-card"><i class="fa-solid fa-feather ic"></i><h3>Lightweight</h3><p>Tree ensembles on selected features run on a laptop, with no GPU needed at inference.</p></article></div>
+  </section>
+
+  <section class="section container">
+    <div class="contact">
+      <div>
+        <span class="sec-num mono"><i class="fa-solid fa-lock"></i> source code</span>
+        <h2>Want to see the <span class="red">code</span>?</h2>
+        <p>The implementation is private. Recruiters and collaborators can request access, and I am happy to walk through it on a call.</p>
+      </div>
+      <div class="cta-col">
+        <a class="btn btn-red" href="mailto:shahipervezpulok@gmail.com?subject=Code%20access%20request%3A%20Interpretable%20Seizure%20Detection%20EEG"><i class="fa-solid fa-key"></i> Request code access</a>
+        <a class="btn btn-ghost" href="../index.html#projects"><i class="fa-solid fa-grip"></i> More projects</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Shahi Pervez Pulok · Interpretable Seizure Detection EEG</p>
+    <a href="#" class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+  </footer>
+  <script src="common.js"></script><script src="eeg.js"></script>
+</body>
+</html>

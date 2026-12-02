@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediBot AI — RAG Medical Assistant · Shahi Pervez Pulok</title>
+  <meta name="description" content="Interactive walkthrough of MediBot AI, a retrieval-augmented medical Q&A assistant built by Shahi Pervez Pulok." />
+  <meta name="theme-color" content="#0e0e10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e10'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='800' font-size='28' fill='%23ff2d3f'%3ESP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="showcase.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="nav scrolled">
+    <a href="../index.html" class="logo">pulok<span>.ai</span></a>
+    <a href="../index.html#projects" class="back"><i class="fa-solid fa-arrow-left"></i> All projects</a>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="sc-hero container">
+    <p class="eyebrow"><i class="fa-solid fa-flask red"></i> Case study · LLM · Retrieval-Augmented Generation</p>
+    <h1>MediBot <span class="red">AI</span></h1>
+    <p class="lead">
+      A medical question-answering assistant that <b>reads before it answers</b>. Every reply is grounded in passages
+      retrieved from <i>The Gale Encyclopedia of Medicine</i> — and when the book doesn't cover it, MediBot says
+      <b>"I don't know"</b> instead of making things up.
+    </p>
+    <div class="tags">
+      <span>LangChain</span><span>FAISS</span><span>Hugging Face</span><span>Llama 4 Maverick</span><span>Groq</span><span>Streamlit</span>
+    </div>
+    <div class="specs">
+      <div><b>384-d</b><span>MiniLM embeddings</span></div>
+      <div><b>500 / 50</b><span>chunk size / overlap (chars)</span></div>
+      <div><b>Top-3</b><span>FAISS retrieval</span></div>
+      <div><b>T = 0</b><span>deterministic answers</span></div>
+    </div>
+  </section>
+
+  <!-- ============ LIVE DEMO ============ -->
+  <section class="section container" id="demo">
+    <div class="sec-head"><span class="sec-num mono">01</span><h2>See it <span class="red">think</span></h2></div>
+    <p class="hint"><i class="fa-solid fa-hand-pointer red"></i> Pick a question and watch each stage of the RAG pipeline light up.</p>
+
+    <div class="demo">
+      <!-- chat -->
+      <div class="chat">
+        <div class="chat-bar">
+          <div class="bot-ava"><i class="fa-solid fa-user-doctor"></i></div>
+          <div><b>MediBot</b><small><span class="live-dot"></span> grounded in Gale Encyclopedia of Medicine</small></div>
+        </div>
+        <div class="chat-body" id="chatBody">
+          <div class="msg bot">Hi! I'm MediBot. Ask me a medical question and I'll answer only from my knowledge base. 🩺</div>
+        </div>
+        <div class="chat-qs" id="questions"></div>
+      </div>
+
+      <!-- pipeline -->
+      <div class="pipe">
+        <ol class="steps" id="steps"></ol>
+        <div class="viz">
+          <div class="viz-head mono"><span id="vizTitle">// vector space</span><span id="vizMeta"></span></div>
+          <canvas id="space" width="520" height="260" aria-label="Embedding space visualization"></canvas>
+          <div class="vec" id="vec" aria-hidden="true"></div>
+          <div class="chunks" id="chunks"></div>
+        </div>
+      </div>
+    </div>
+    <p class="note"><i class="fa-solid fa-circle-info"></i> This is an interactive replay of the real pipeline: answers are recorded from the
+      chatbot, and the vector-space plot and similarity scores are illustrative. Not medical advice.</p>
+  </section>
+
+  <!-- ============ ARCHITECTURE ============ -->
+  <section class="section container" id="arch">
+    <div class="sec-head"><span class="sec-num mono">02</span><h2>How it's <span class="red">built</span></h2></div>
+
+    <div class="lane">
+      <h3><i class="fa-solid fa-database red"></i> Phase 1 · Build the memory <small>(offline, once)</small></h3>
+      <div class="flow">
+        <div class="node"><i class="fa-solid fa-book-medical"></i><b>Medical PDF</b><span>Gale Encyclopedia of Medicine</span></div>
+        <div class="arrow"></div>
+        <div class="node"><i class="fa-solid fa-scissors"></i><b>Chunking</b><span>Recursive splitter · 500 chars · 50 overlap</span></div>
+        <div class="arrow"></div>
+        <div class="node"><i class="fa-solid fa-vector-square"></i><b>Embeddings</b><span>all-MiniLM-L6-v2 · 384-d</span></div>
+        <div class="arrow"></div>
+        <div class="node hot"><i class="fa-solid fa-layer-group"></i><b>FAISS index</b><span>Saved to disk for instant search</span></div>
+      </div>
+    </div>
+
+    <div class="lane">
+      <h3><i class="fa-solid fa-bolt red"></i> Phase 2 · Answer a question <small>(every message)</small></h3>
+      <div class="flow">
+        <div class="node"><i class="fa-solid fa-comment-medical"></i><b>Question</b><span>Typed in the Streamlit chat</span></div>
+        <div class="arrow"></div>
+        <div class="node"><i class="fa-solid fa-magnifying-glass"></i><b>Retrieve</b><span>Top-3 similar chunks from FAISS</span></div>
+        <div class="arrow"></div>
+        <div class="node"><i class="fa-solid fa-shield-halved"></i><b>Guarded prompt</b><span>Context + question + rules</span></div>
+        <div class="arrow"></div>
+        <div class="node hot"><i class="fa-solid fa-microchip"></i><b>Llama 4 Maverick</b><span>via Groq · temperature 0</span></div>
+        <div class="arrow"></div>
+        <div class="node"><i class="fa-solid fa-file-circle-check"></i><b>Answer + sources</b><span>Shows the chunks it used</span></div>
+      </div>
+    </div>
+
+    <div class="cards3">
+      <article class="skill-card">
+        <i class="fa-solid fa-shield-halved ic"></i>
+        <h3>No-hallucination rules</h3>
+        <p>The prompt tells the model to use <b>only</b> the retrieved context, to say it doesn't know when the answer isn't there,
+          and to skip small talk.</p>
+      </article>
+      <article class="skill-card">
+        <i class="fa-solid fa-link ic"></i>
+        <h3>Traceable answers</h3>
+        <p>Every reply comes back with the source chunks that supported it, so a user can check exactly where an answer came from.</p>
+      </article>
+      <article class="skill-card">
+        <i class="fa-solid fa-gauge-high ic"></i>
+        <h3>Fast &amp; cached</h3>
+        <p>The FAISS index and embedding model are cached by Streamlit, and Groq's inference keeps responses quick.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section container">
+    <div class="contact">
+      <div>
+        <span class="sec-num mono"><i class="fa-solid fa-lock"></i> source code</span>
+        <h2>Want to see the <span class="red">code</span>?</h2>
+        <p>The implementation is private. Recruiters and collaborators can request access, and I'm happy to walk through it on a call.</p>
+      </div>
+      <div class="cta-col">
+        <a class="btn btn-red" href="mailto:shahipervezpulok@gmail.com?subject=Code%20access%20request%3A%20MediBot%20AI"><i class="fa-solid fa-key"></i> Request code access</a>
+        <a class="btn btn-ghost" href="../index.html#projects"><i class="fa-solid fa-grip"></i> More projects</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Shahi Pervez Pulok · MediBot AI case study</p>
+    <a href="#" class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+  </footer>
+
+  <script src="medibot.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangla Speech Emotion Recognition · Shahi Pervez Pulok</title>
+  <meta name="description" content="Multi-stream deep learning for Bangla speech emotion recognition (IEEE QPAIN 2026)." />
+  <meta name="theme-color" content="#0e0e10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e10'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='800' font-size='28' fill='%23ff2d3f'%3ESP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="showcase.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="nav scrolled">
+    <a href="../index.html" class="logo">pulok<span>.ai</span></a>
+    <a href="../index.html#projects" class="back"><i class="fa-solid fa-arrow-left"></i> All projects</a>
+  </header>
+
+  <section class="sc-hero container">
+    <p class="eyebrow"><i class="fa-solid fa-wave-square red"></i> Case study · Audio deep learning · IEEE QPAIN 2026</p>
+    <h1>Bangla Speech <span class="red">Emotion</span></h1>
+    <p class="lead">Recognising <b>how</b> something is said in Bangla, not just what is said. Three neural streams listen to <b>mel-spectrograms</b>, <b>MFCCs</b> and <b>energy</b> features, and a soft-voting ensemble of CNN, CNN-LSTM and CNN-BiLSTM models decides the emotion.</p>
+    <div class="tags"><span>TensorFlow / Keras</span><span>Librosa</span><span>CNN</span><span>CNN-LSTM</span><span>CNN-BiLSTM</span><span>Soft voting</span><span>Audio augmentation</span></div>
+    <div class="specs"><div><b>85.19%</b><span>test accuracy</span></div><div><b>85.24%</b><span>weighted F1</span></div><div><b>5</b><span>emotions</span></div><div><b>3</b><span>models in the ensemble</span></div></div>
+  </section>
+
+  <section class="section container">
+    <div class="sec-head"><span class="sec-num mono">01</span><h2>Hear it <span class="red">classify</span></h2></div>
+    <p class="hint"><i class="fa-solid fa-hand-pointer red"></i> Pick an emotion. Toggle augmentations to see what the model trains on.</p>
+    
+    <div class="panel">
+      <div class="ctrl" style="justify-content:space-between">
+        <div><div class="mono" style="font-size:.75rem;color:var(--muted);margin-bottom:.4rem">1 · pick an utterance</div><div class="seg" id="emoSeg" style="margin:0"></div></div>
+        <div><div class="mono" style="font-size:.75rem;color:var(--muted);margin-bottom:.4rem">2 · training-time augmentation</div><div class="seg" id="augSeg" style="margin:0"></div></div>
+      </div>
+      <div class="grid2">
+        <div>
+          <div class="viz-head mono"><span>// waveform</span><span id="wfMeta" class="red"></span></div>
+          <canvas class="cv" id="wave"></canvas>
+          <div class="viz-head mono mt"><span>// stream A · mel-spectrogram</span><span>128 mel bands</span></div>
+          <canvas class="cv" id="mel"></canvas>
+          <div class="grid2 mt" style="gap:.8rem">
+            <div><div class="viz-head mono"><span>// stream B · MFCC</span></div><canvas class="cv" id="mfcc"></canvas></div>
+            <div><div class="viz-head mono"><span>// stream C · energy</span></div><canvas class="cv" id="energy"></canvas></div>
+          </div>
+        </div>
+        <div>
+          <div class="grid3" style="gap:.7rem" id="models"></div>
+          <div class="panel mt" style="background:var(--bg-2)">
+            <h3><i class="fa-solid fa-check-to-slot"></i> Soft-voting ensemble</h3>
+            <p class="sub">Average of the three models' probabilities.</p>
+            <div class="hbars" id="final"></div>
+            <p class="caption" id="verdict"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note"><i class="fa-solid fa-circle-info"></i> Signals and per-model probabilities are illustrative of how the pipeline behaves; the headline metrics come from the published test set (162 utterances).</p>
+  </section>  <section class="section container">
+    <div class="sec-head"><span class="sec-num mono">02</span><h2>Published <span class="red">results</span></h2></div>
+    
+    
+    <div class="grid2">
+      <div class="panel">
+        <h3><i class="fa-solid fa-chart-column"></i> Test-set metrics</h3>
+        <p class="sub">162 held-out utterances, 5 emotion classes.</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <tr><th>Metric</th><th>Weighted</th><th>Macro</th></tr>
+          <tr class="me"><td>Accuracy</td><td>85.19%</td><td>–</td></tr>
+          <tr><td>Precision</td><td>85.35%</td><td>85.30%</td></tr>
+          <tr><td>Recall</td><td>85.19%</td><td>85.13%</td></tr>
+          <tr><td>F1-score</td><td>85.24%</td><td>85.18%</td></tr>
+        </table></div>
+      </div>
+      <div class="panel">
+        <h3><i class="fa-solid fa-magnifying-glass-chart"></i> What the errors tell us</h3>
+        <p class="sub">From the confusion matrix in the paper.</p>
+        <div class="kpis" style="grid-template-columns:repeat(2,1fr)">
+          <div class="kpi red"><small>Sad recognised</small><b>30 / 33</b></div>
+          <div class="kpi red"><small>Natural recognised</small><b>29 / 33</b></div>
+        </div>
+        <p class="caption">Sad and angry reach F1 above 0.88. Most mistakes are <b>happy ↔ surprise</b>, two emotions that sound acoustically similar (high pitch, high energy).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="arch">
+    <div class="sec-head"><span class="sec-num mono">03</span><h2>How it's <span class="red">built</span></h2></div>
+    <div class="lane"><h3><i class="fa-solid fa-microphone red"></i> Phase 1 · Prepare audio <small>(training)</small></h3><div class="flow"><div class="node"><i class="fa-solid fa-file-audio"></i><b>Bangla speech clips</b><span>labelled emotional utterances</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-shuffle"></i><b>Augment</b><span>additive noise · pitch shift · time stretch</span></div><div class="arrow"></div><div class="node hot"><i class="fa-solid fa-wave-square"></i><b>3 feature streams</b><span>mel-spectrogram · MFCC · energy descriptors</span></div></div></div>
+<div class="lane"><h3><i class="fa-solid fa-bolt red"></i> Phase 2 · Predict <small>(every clip)</small></h3><div class="flow"><div class="node"><i class="fa-solid fa-cube"></i><b>CNN</b><span>spectral patterns</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-arrows-left-right"></i><b>CNN-LSTM</b><span>patterns over time</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-arrows-left-right-to-line"></i><b>CNN-BiLSTM</b><span>past and future context</span></div><div class="arrow"></div><div class="node hot"><i class="fa-solid fa-check-to-slot"></i><b>Soft vote</b><span>average probabilities → emotion</span></div></div></div>
+    <div class="cards3"><article class="skill-card"><i class="fa-solid fa-language ic"></i><h3>Low-resource language</h3><p>Bangla has far less emotional speech data than English or German, so augmentation does a lot of the heavy lifting.</p></article><article class="skill-card"><i class="fa-solid fa-layer-group ic"></i><h3>Why three streams</h3><p>Each feature view catches different cues: timbre (MFCC), pitch and harmonics (mel), and loudness (energy).</p></article><article class="skill-card"><i class="fa-solid fa-people-group ic"></i><h3>Ensemble for robustness</h3><p>Soft voting smooths out the mistakes any single model makes on confusable emotions.</p></article></div>
+  </section>
+
+  <section class="section container">
+    <div class="contact">
+      <div>
+        <span class="sec-num mono"><i class="fa-solid fa-lock"></i> source code</span>
+        <h2>Want to see the <span class="red">code</span>?</h2>
+        <p>The implementation is private. Recruiters and collaborators can request access, and I am happy to walk through it on a call.</p>
+      </div>
+      <div class="cta-col">
+        <a class="btn btn-red" href="mailto:shahipervezpulok@gmail.com?subject=Code%20access%20request%3A%20Bangla%20Speech%20Emotion%20Recognition"><i class="fa-solid fa-key"></i> Request code access</a>
+        <a class="btn btn-ghost" href="../index.html#projects"><i class="fa-solid fa-grip"></i> More projects</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Shahi Pervez Pulok · Bangla Speech Emotion Recognition</p>
+    <a href="#" class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+  </footer>
+  <script src="common.js"></script><script src="speech.js"></script>
+</body>
+</html>

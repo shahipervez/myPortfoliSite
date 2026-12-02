@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAEMON Voice AI Assistant · Shahi Pervez Pulok</title>
+  <meta name="description" content="DAEMON: a multilingual voice AI assistant with tool use and an audio-reactive avatar." />
+  <meta name="theme-color" content="#0e0e10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e10'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='800' font-size='28' fill='%23ff2d3f'%3ESP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="showcase.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="nav scrolled">
+    <a href="../index.html" class="logo">pulok<span>.ai</span></a>
+    <a href="../index.html#projects" class="back"><i class="fa-solid fa-arrow-left"></i> All projects</a>
+  </header>
+
+  <section class="sc-hero container">
+    <p class="eyebrow"><i class="fa-solid fa-microphone-lines red"></i> Case study · Agentic AI · Voice</p>
+    <h1>DAE<span class="red">MON</span></h1>
+    <p class="lead">A low-latency personal voice assistant you talk to in <b>English, বাংলা or Arabic</b>. A fire-eyed procedural demon moves its mouth in sync with its deep voice while an LLM brain calls tools: research stats, symbolic maths, email drafts, decisions, phone control and Quran recitation. Anything risky waits for <b>your approval</b>.</p>
+    <div class="tags"><span>FastAPI</span><span>WebSockets</span><span>LiteLLM</span><span>Tool calling</span><span>edge-tts</span><span>Web Audio FFT</span><span>Canvas</span><span>Docker</span></div>
+    <div class="specs"><div><b>3</b><span>languages</span></div><div><b>32</b><span>tool functions</span></div><div><b>60 FPS</b><span>audio-reactive avatar</span></div><div><b>HITL</b><span>approval before sending</span></div></div>
+  </section>
+
+  <section class="section container">
+    <div class="sec-head"><span class="sec-num mono">01</span><h2>Talk to <span class="red">it</span></h2></div>
+    <p class="hint"><i class="fa-solid fa-hand-pointer red"></i> Pick a command and watch DAEMON listen, think, call a tool and answer.</p>
+    
+    <div class="grid2">
+      <div class="panel" style="padding:0;overflow:hidden">
+        <canvas id="demon" class="cv" style="border:0;border-radius:0" aria-label="DAEMON avatar"></canvas>
+        <div style="padding:1rem 1.2rem">
+          <div class="viz-head mono"><span>// say something</span><span id="dState" class="red">idle</span></div>
+          <div class="seg" id="cmdSeg" style="margin-top:.6rem"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="chat-body" id="dlog" style="max-height:none;min-height:150px;padding:0"></div>
+        <div class="viz mt" id="toolBox">
+          <div class="viz-head mono"><span>// brain → tool call</span><span id="toolName" class="red"></span></div>
+          <div class="toolcall mono" id="toolArgs">waiting for a command…</div>
+          <div class="viz-head mono"><span>// live visual</span></div>
+          <div id="visual" class="visual"></div>
+        </div>
+      </div>
+    </div>
+    <p class="note"><i class="fa-solid fa-circle-info"></i> A replay of real DAEMON flows. The research chart uses illustrative counts; the maths answers are exact.</p>
+  </section>
+
+  <section class="section container" id="arch">
+    <div class="sec-head"><span class="sec-num mono">02</span><h2>How it's <span class="red">built</span></h2></div>
+    <div class="lane"><h3><i class="fa-solid fa-microphone red"></i> Voice loop <small>(real time)</small></h3><div class="flow"><div class="node"><i class="fa-solid fa-microphone"></i><b>You speak</b><span>push-to-talk · wake word · live mode</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-globe"></i><b>Browser STT</b><span>speech-to-text in Chrome / Edge</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-plug"></i><b>WebSocket</b><span>streams to the FastAPI server</span></div><div class="arrow"></div><div class="node hot"><i class="fa-solid fa-brain"></i><b>Brain</b><span>any LLM via LiteLLM, agent loop</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-volume-high"></i><b>edge-tts</b><span>deep voice, streamed back</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-face-angry"></i><b>Avatar</b><span>FFT of the audio drives the mouth</span></div></div></div>
+<div class="lane"><h3><i class="fa-solid fa-toolbox red"></i> Tools <small>(called by the brain)</small></h3><div class="flow"><div class="node"><i class="fa-solid fa-book"></i><b>Research</b><span>OpenAlex stats · novelty scan · notebooks</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-square-root-variable"></i><b>Maths</b><span>SymPy exact answers, KaTeX render</span></div><div class="arrow"></div><div class="node hot"><i class="fa-solid fa-envelope"></i><b>Email</b><span>draft + inbox, send needs a click</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-mobile-screen"></i><b>Phone + PC</b><span>ADB control, calls need confirmation</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-book-quran"></i><b>Scripture</b><span>Quran recitation with translation</span></div></div></div>
+    <div class="cards3"><article class="skill-card"><i class="fa-solid fa-hand ic"></i><h3>Human in the loop</h3><p>Emails are only drafted and calls only prepared. Nothing leaves your machine until you press the button.</p></article><article class="skill-card"><i class="fa-solid fa-language ic"></i><h3>Talks like you do</h3><p>English, Bangla and Arabic, including stop words like “থামো” to interrupt it mid-sentence.</p></article><article class="skill-card"><i class="fa-solid fa-chart-pie ic"></i><h3>Answers with visuals</h3><p>Every reply can carry a chart, decision card, rendered equation or recitation card, not just text.</p></article></div>
+  </section>
+
+  <section class="section container">
+    <div class="contact">
+      <div>
+        <span class="sec-num mono"><i class="fa-solid fa-lock"></i> source code</span>
+        <h2>Want to see the <span class="red">code</span>?</h2>
+        <p>The implementation is private. Recruiters and collaborators can request access, and I am happy to walk through it on a call.</p>
+      </div>
+      <div class="cta-col">
+        <a class="btn btn-red" href="mailto:shahipervezpulok@gmail.com?subject=Code%20access%20request%3A%20DAEMON%20Voice%20AI%20Assistant"><i class="fa-solid fa-key"></i> Request code access</a>
+        <a class="btn btn-ghost" href="../index.html#projects"><i class="fa-solid fa-grip"></i> More projects</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Shahi Pervez Pulok · DAEMON Voice AI Assistant</p>
+    <a href="#" class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+  </footer>
+  <script src="common.js"></script><script src="daemon.js"></script>
+</body>
+</html>

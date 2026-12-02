@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulokFrac-Q++ Fracture Classification · Shahi Pervez Pulok</title>
+  <meta name="description" content="Leakage-audited, quantum-assisted bone-fracture X-ray classification by Shahi Pervez Pulok." />
+  <meta name="theme-color" content="#0e0e10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e10'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='800' font-size='28' fill='%23ff2d3f'%3ESP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="showcase.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="nav scrolled">
+    <a href="../index.html" class="logo">pulok<span>.ai</span></a>
+    <a href="../index.html#projects" class="back"><i class="fa-solid fa-arrow-left"></i> All projects</a>
+  </header>
+
+  <section class="sc-hero container">
+    <p class="eyebrow"><i class="fa-solid fa-bone red"></i> Case study · Medical imaging · Quantum ML</p>
+    <h1>PulokFrac<span class="red">-Q++</span></h1>
+    <p class="lead">A bone-fracture X-ray classifier that looks at each image three ways: a global CNN view, a local region-of-interest view and a <b>graph of image patches</b>. When the classical model is unsure, a small <b>4-qubit quantum circuit</b> weighs in. Every number below comes from a <b>leakage-audited</b> protocol: duplicate X-rays are grouped, so the same picture never sits in both training and testing.</p>
+    <div class="tags"><span>PyTorch</span><span>EfficientNetV2-B2</span><span>Graph encoder</span><span>Variational quantum circuit</span><span>Grad-CAM++</span><span>StratifiedGroupKFold</span></div>
+    <div class="specs"><div><b>10,581</b><span>X-rays audited</span></div><div><b>99.34%</b><span>mean accuracy · 5 folds</span></div><div><b>0.999</b><span>mean ROC-AUC</span></div><div><b>48</b><span>quantum circuit parameters</span></div></div>
+  </section>
+
+  <section class="section container">
+    <div class="sec-head"><span class="sec-num mono">01</span><h2>The hidden <span class="red">leak</span></h2></div>
+    <p class="hint"><i class="fa-solid fa-hand-pointer red"></i> Switch between a naive random split and the audited split.</p>
+    
+    <div class="grid2">
+      <div class="panel">
+        <h3><i class="fa-solid fa-copy"></i> Same X-ray, many files</h3>
+        <p class="sub">The public dataset looks like 10,581 images, but most files are copies. A random split puts copies of one X-ray in both train and test, so the model is graded on pictures it already memorised.</p>
+        <div class="seg" id="splitSeg"></div>
+        <canvas class="cv" id="leakCv" aria-label="Train/test split visualization"></canvas>
+        <div class="legend"><span><i style="background:#70a5fd"></i>train</span><span><i style="background:#ff2d3f"></i>test</span><span><i style="background:#fff"></i>copy shared across the split = leak</span></div>
+      </div>
+      <div class="panel">
+        <h3><i class="fa-solid fa-clipboard-check"></i> Audit results</h3>
+        <p class="sub">Checked before any model was trained. Every check passed.</p>
+        <div class="kpis" style="grid-template-columns:repeat(2,1fr)">
+          <div class="kpi"><small>Files indexed</small><b>10,581</b></div>
+          <div class="kpi red"><small>Exact duplicate files</small><b>10,236</b></div>
+          <div class="kpi"><small>Distinct images</small><b>3,888</b></div>
+          <div class="kpi"><small>Near-duplicate groups</small><b>1,889</b></div>
+          <div class="kpi red"><small>Groups leaking into official test</small><b>387</b></div>
+          <div class="kpi"><small>Groups shared across my folds</small><b>0</b></div>
+        </div>
+        <p class="caption">Fix: duplicate-grouped 5-fold cross-validation (StratifiedGroupKFold) on the 10,075-image development set, with all 8 models sharing one fold registry.</p>
+      </div>
+    </div>
+  </section>  <section class="section container">
+    <div class="sec-head"><span class="sec-num mono">02</span><h2>Results across <span class="red">8 models</span></h2></div>
+    <p class="hint"><i class="fa-solid fa-hand-pointer red"></i> Change the metric or the model.</p>
+    
+    <div class="grid2">
+      <div class="panel">
+        <h3><i class="fa-solid fa-ranking-star"></i> Leaderboard</h3>
+        <p class="sub">Mean of 5 duplicate-grouped folds (out-of-fold, 10,075 images).</p>
+        <div class="seg" id="metricSeg"></div>
+        <div class="hbars" id="board"></div>
+      </div>
+      <div class="panel">
+        <h3><i class="fa-solid fa-table-cells"></i> Confusion matrix (pooled out-of-fold)</h3>
+        <p class="sub">Pick a model. Fewer misses (fractures called normal) is what matters clinically.</p>
+        <div class="seg" id="cmSeg"></div>
+        <div class="cm" id="cm"></div>
+        <p class="caption" id="cmNote"></p>
+      </div>
+    </div>
+  </section>  <section class="section container">
+    <div class="sec-head"><span class="sec-num mono">03</span><h2>Stress <span class="red">test</span></h2></div>
+    <p class="hint"><i class="fa-solid fa-hand-pointer red"></i> Pick a corruption and drag the severity slider.</p>
+    
+    <div class="grid2">
+      <div class="panel">
+        <h3><i class="fa-solid fa-sliders"></i> Corrupt the X-rays</h3>
+        <p class="sub">Accuracy on 1,887 duplicate-group representatives as image quality gets worse.</p>
+        <div class="seg" id="corrSeg"></div>
+        <label class="mono" style="font-size:.8rem;color:var(--muted)">severity: <b id="sevVal" class="red">0</b> / 3</label>
+        <input type="range" class="rng" id="sev" min="0" max="3" step="1" value="0" style="margin:.6rem 0 1.2rem" />
+        <div class="gauges">
+          <div class="gauge" id="gA"><span>EfficientNetV2-B2 (strong baseline)</span><b>–</b><div class="meter"><i></i></div></div>
+          <div class="gauge" id="gB"><span>PulokFrac-Q++</span><b>–</b><div class="meter"><i></i></div></div>
+        </div>
+        <p class="caption" id="corrNote"></p>
+      </div>
+      <div class="panel">
+        <h3><i class="fa-solid fa-eye"></i> Where the model looks</h3>
+        <p class="sub">Grad-CAM++ on true-normal, true-fracture and missed-fracture cases (from the notebook).</p>
+        <div class="figure"><img src="img/fracture-gradcam.jpg" alt="Grad-CAM++ maps on bone X-rays for EfficientNetV2-B2 and PulokFrac-Q" loading="lazy" /></div>
+        <p class="caption">Qualitative only: the dataset has no radiologist-drawn fracture masks, so these heatmaps are weak localization, not validated segmentation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="arch">
+    <div class="sec-head"><span class="sec-num mono">04</span><h2>How it's <span class="red">built</span></h2></div>
+    <div class="lane"><h3><i class="fa-solid fa-magnifying-glass red"></i> Phase 1 · Audit the data <small>(before training)</small></h3><div class="flow"><div class="node"><i class="fa-solid fa-images"></i><b>10,581 X-rays</b><span>BFMRX multi-region fracture set</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-fingerprint"></i><b>Hash + perceptual match</b><span>exact and near-duplicate detection</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-object-group"></i><b>1,889 groups</b><span>copies always travel together</span></div><div class="arrow"></div><div class="node hot"><i class="fa-solid fa-layer-group"></i><b>5 grouped folds</b><span>0 groups shared between folds</span></div></div></div>
+<div class="lane"><h3><i class="fa-solid fa-bolt red"></i> Phase 2 · Classify <small>(every X-ray)</small></h3><div class="flow"><div class="node"><i class="fa-solid fa-x-ray"></i><b>X-ray</b><span>plus a region-of-interest mask</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-cubes"></i><b>3 views</b><span>global CNN 256-d · local ROI 96-d · patch graph 128-d</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-compress"></i><b>Fuse → 4 angles</b><span>480 → 192 features, squeezed to 4 qubit inputs</span></div><div class="arrow"></div><div class="node hot"><i class="fa-solid fa-atom"></i><b>Quantum circuit</b><span>4-qubit data re-uploading VQC, gated by model uncertainty</span></div><div class="arrow"></div><div class="node"><i class="fa-solid fa-scale-balanced"></i><b>Attention gate</b><span>decides how much to trust classical vs quantum</span></div></div></div>
+    <div class="cards3"><article class="skill-card"><i class="fa-solid fa-shield-halved ic"></i><h3>Leakage-audited</h3><p>Duplicate-grouped splits, an audit table that must pass before training, and a frozen fold registry shared by every model.</p></article><article class="skill-card"><i class="fa-solid fa-atom ic"></i><h3>Quantum only when unsure</h3><p>The quantum branch is scaled by the classical model's prediction entropy, so it contributes most on hard cases.</p></article><article class="skill-card"><i class="fa-solid fa-scale-unbalanced ic"></i><h3>Honest statistics</h3><p>Wilcoxon and group-permutation tests are reported. Several gaps vs strong baselines are small, and the page says so.</p></article></div>
+  </section>
+
+  <section class="section container">
+    <div class="contact">
+      <div>
+        <span class="sec-num mono"><i class="fa-solid fa-lock"></i> source code</span>
+        <h2>Want to see the <span class="red">code</span>?</h2>
+        <p>The implementation is private. Recruiters and collaborators can request access, and I am happy to walk through it on a call.</p>
+      </div>
+      <div class="cta-col">
+        <a class="btn btn-red" href="mailto:shahipervezpulok@gmail.com?subject=Code%20access%20request%3A%20PulokFrac-Q++%20Fracture%20Classification"><i class="fa-solid fa-key"></i> Request code access</a>
+        <a class="btn btn-ghost" href="../index.html#projects"><i class="fa-solid fa-grip"></i> More projects</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Shahi Pervez Pulok · PulokFrac-Q++ Fracture Classification</p>
+    <a href="#" class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+  </footer>
+  <script src="common.js"></script><script src="fracture.js"></script>
+</body>
+</html>
