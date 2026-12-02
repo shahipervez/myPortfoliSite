@@ -78,7 +78,7 @@ $$("#filters button").forEach(btn => btn.addEventListener("click", () => {
 
 // ---- certificate lightbox
 const lb = $("#lightbox"), lbImg = $("img", lb);
-$$(".cert").forEach(c => c.addEventListener("click", () => {
+$$(".cert, .honor").forEach(c => c.addEventListener("click", () => {
   lbImg.src = c.dataset.img; lbImg.alt = $("img", c).alt; lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
 }));
 const closeLb = () => { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); };
