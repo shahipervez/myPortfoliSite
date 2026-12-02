@@ -1,13 +1,13 @@
 // Meme Decoder — pipeline replay with stand-in memes (illustrative probabilities)
 const CLASSES = ["Religious", "Gender-based", "Neutral", "Political"];
 const SAMPLES = [
-  { name: "Monday mood", icon: "fa-mug-hot", bg: "linear-gradient(135deg,#3d3d3d,#151515)", cap: "Monday সকাল = আমি 😴",
+  { name: "Monday mood", icon: "fa-mug-hot", bg: "linear-gradient(135deg,#7c2d12,#1c1917)", cap: "Monday সকাল = আমি 😴",
     toks: ["monday", "সক", "##াল", "=", "আমি", "[UNK]"], p: [.03, .04, .88, .05] },
-  { name: "Election call", icon: "fa-check-to-slot", bg: "linear-gradient(135deg,#4a4a4a,#1b1b1b)", cap: "ভোট দিন, দেশ গড়ুন!",
+  { name: "Election call", icon: "fa-check-to-slot", bg: "linear-gradient(135deg,#065f46,#022c22)", cap: "ভোট দিন, দেশ গড়ুন!",
     toks: ["ভোট", "দিন", ",", "দেশ", "গড়", "##ুন", "!"], p: [.02, .03, .11, .84] },
-  { name: "Eid greeting", icon: "fa-moon", bg: "linear-gradient(135deg,#2f2f2f,#0b0b0b)", cap: "ঈদ মোবারক সবাইকে 🌙",
+  { name: "Eid greeting", icon: "fa-moon", bg: "linear-gradient(135deg,#312e81,#0f0a2e)", cap: "ঈদ মোবারক সবাইকে 🌙",
     toks: ["ঈদ", "মোবা", "##রক", "সবাই", "##কে", "[UNK]"], p: [.86, .02, .09, .03] },
-  { name: "Girls' education", icon: "fa-person-dress", bg: "linear-gradient(135deg,#565656,#222)", cap: "নারী শিক্ষা = জাতির শক্তি",
+  { name: "Girls' education", icon: "fa-person-dress", bg: "linear-gradient(135deg,#9d174d,#3b0a1e)", cap: "নারী শিক্ষা = জাতির শক্তি",
     toks: ["নারী", "শিক্ষা", "=", "জাতি", "##র", "শক্তি"], p: [.03, .79, .07, .11] },
 ];
 const STEPS = [["Image in", "raw meme"], ["OCR", "read caption"], ["BERT", "text → 768-d"], ["ResNet-152", "image → 2048-d"], ["Fuse", "2816 → 512"], ["Predict", "4-way softmax"]];

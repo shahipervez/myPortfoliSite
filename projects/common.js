@@ -3,7 +3,7 @@ const $ = (s, p = document) => p.querySelector(s);
 const $$ = (s, p = document) => [...p.querySelectorAll(s)];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const RED = "#111111", RED2 = "#000000", GREY = "#c9c9c9", MUTED = "#555555";
+const RED = "#6366f1", RED2 = "#8b5cf6", GREY = "#c9c9c9", MUTED = "#555555";
 
 // Horizontal bar chart. items: [{label, value, text, hi}]
 function hbars(el, items, max) {

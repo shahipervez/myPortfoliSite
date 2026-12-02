@@ -39,7 +39,9 @@ function synth() {
 
 function heat(ctx, x, y, w, h, v) {
   const a = Math.max(0, Math.min(1, v));
-  const g = Math.round(250 - a * 235); ctx.fillStyle = `rgb(${g},${g},${g})`;
+  const S = [[255,255,255],[199,210,254],[139,92,246],[236,72,153],[249,115,22],[250,204,21]];
+  const sx = a * (S.length - 1), k = Math.min(S.length - 2, Math.floor(sx)), f = sx - k;
+  const c = S[k].map((v, j) => Math.round(v + (S[k + 1][j] - v) * f)); ctx.fillStyle = `rgb(${c})`;
   ctx.fillRect(x, y, w + 0.6, h + 0.6);
 }
 

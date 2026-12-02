@@ -125,16 +125,16 @@ $("#year").textContent = new Date().getFullYear();
       for (let j = i + 1; j < nodes.length; j++) {
         const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
         if (d < 130) {
-          ctx.strokeStyle = `rgba(0,0,0,${(1 - d / 130) * .35})`;
+          ctx.strokeStyle = `rgba(99,102,241,${(1 - d / 130) * .3})`;
           ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
       const n = nodes[i], dm = Math.hypot(n.x - mouse.x, n.y - mouse.y);
       if (dm < 180) {
-        ctx.strokeStyle = `rgba(0,0,0,${(1 - dm / 180) * .25})`;
+        ctx.strokeStyle = `rgba(236,72,153,${(1 - dm / 180) * .35})`;
         ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
       }
-      ctx.fillStyle = dm < 180 ? "#111111" : "rgba(0,0,0,.45)";
+      ctx.fillStyle = dm < 180 ? "#ec4899" : ["#6366f1", "#8b5cf6", "#06b6d4", "#10b981", "#f97316"][i % 5] + "aa";
       ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
     }
     requestAnimationFrame(draw);

@@ -73,24 +73,25 @@ CLUSTERS.forEach((c, ci) => { for (let i = 0; i < 26; i++) points.push({ x: c.x 
 for (let i = 0; i < 30; i++) points.push({ x: 20 + rand() * (W - 40), y: 20 + rand() * (H - 40), c: -1 });
 
 let query = null, nearest = [], pulse = 0;
+const PAL = ["#8b5cf6", "#ef4444", "#3b82f6", "#10b981", "#f97316", "#ec4899"];
 function draw() {
   ctx.clearRect(0, 0, W, H);
   ctx.font = "10px JetBrains Mono, monospace"; ctx.textAlign = "center";
-  CLUSTERS.forEach(c => { ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.fillText(c.name, c.x, c.y - 40); });
+  CLUSTERS.forEach((c, k) => { ctx.fillStyle = PAL[k]; ctx.fillText(c.name, c.x, c.y - 40); });
   for (const p of points) {
     const hit = nearest.includes(p);
-    ctx.fillStyle = hit ? "#111111" : "rgba(0,0,0,.28)";
+    ctx.fillStyle = hit ? "#111" : p.c >= 0 ? PAL[p.c] + "88" : "rgba(0,0,0,.2)";
     ctx.beginPath(); ctx.arc(p.x, p.y, hit ? 4.5 : 2.2, 0, 7); ctx.fill();
   }
   if (query) {
     for (const p of nearest) {
-      ctx.strokeStyle = "rgba(0,0,0,.75)"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2;
+      ctx.strokeStyle = "rgba(139,92,246,.8)"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(query.x, query.y); ctx.lineTo(p.x, p.y); ctx.stroke(); ctx.setLineDash([]);
     }
     pulse = (pulse + 0.05) % 1;
-    ctx.strokeStyle = `rgba(0,0,0,${1 - pulse})`; ctx.lineWidth = 2;
+    ctx.strokeStyle = `rgba(99,102,241,${1 - pulse})`; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(query.x, query.y, 7 + pulse * 18, 0, 7); ctx.stroke();
-    ctx.fillStyle = "#111"; ctx.beginPath(); ctx.arc(query.x, query.y, 5.5, 0, 7); ctx.fill();
+    ctx.fillStyle = "#6366f1"; ctx.beginPath(); ctx.arc(query.x, query.y, 5.5, 0, 7); ctx.fill();
     ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(query.x, query.y, 2.5, 0, 7); ctx.fill();
     ctx.fillStyle = "#111"; ctx.fillText("your question", query.x, query.y + 22);
   }

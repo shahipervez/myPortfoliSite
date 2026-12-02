@@ -29,9 +29,9 @@
     const labs = [...D.labels, ...D.future];
     for (let i = 0; i < nT; i += 6) ctx.fillText(labs[i].replace(" 20", " '"), X(i), h - 10);
     // forecast region
-    ctx.fillStyle = "rgba(0,0,0,.05)"; ctx.fillRect(X(nH - 1), P.t, X(nT - 1) - X(nH - 1), h - P.t - P.b);
+    ctx.fillStyle = "rgba(99,102,241,.05)"; ctx.fillRect(X(nH - 1), P.t, X(nT - 1) - X(nH - 1), h - P.t - P.b);
     // band
-    ctx.fillStyle = "rgba(0,0,0,.22)"; ctx.beginPath();
+    ctx.fillStyle = "rgba(139,92,246,.2)"; ctx.beginPath();
     ctx.moveTo(X(nH - 1), Y(y[nH - 1]));
     hi.forEach((v, k) => ctx.lineTo(X(nH + k), Y(v)));
     for (let k = lo.length - 1; k >= 0; k--) ctx.lineTo(X(nH + k), Y(lo[k]));
@@ -115,10 +115,10 @@
     for (const [k, n] of cells) {
       const [la, lo] = k.split(",").map(Number);
       const a = Math.min(0.55, 0.08 + Math.log1p(n) / 9);
-      ctx.fillStyle = `rgba(0,0,0,${a})`; ctx.fillRect(sx(lo) - cs / 2, sy(la) - cs / 2, cs, cs);
+      ctx.fillStyle = `rgba(139,92,246,${a})`; ctx.fillRect(sx(lo) - cs / 2, sy(la) - cs / 2, cs, cs);
     }
     for (const [yy, la, lo, n] of A.cells) if (yy === Y) {
-      ctx.strokeStyle = "#111"; ctx.lineWidth = 1.4; ctx.strokeRect(sx(lo) - cs / 2, sy(la) - cs / 2, cs, cs);
+      ctx.strokeStyle = "#ec4899"; ctx.lineWidth = 1.6; ctx.strokeRect(sx(lo) - cs / 2, sy(la) - cs / 2, cs, cs);
     }
     ctx.fillStyle = MUTED; ctx.font = "10px JetBrains Mono, monospace"; ctx.textAlign = "left";
     ctx.fillText("Dhaka ●", sx(903.9) + 4, sy(237.8) + 3);

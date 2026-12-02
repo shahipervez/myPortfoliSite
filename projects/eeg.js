@@ -41,8 +41,8 @@ function drawEEG() {
   // 6-s analysis window
   const wx = L + ((VIEW - 6) / VIEW) * (w - L);
   const p = probHist.length ? probHist[probHist.length - 1] : 0;
-  ctx.fillStyle = p > 0.5 ? "rgba(0,0,0,.13)" : "rgba(0,0,0,.035)"; ctx.fillRect(wx, 0, w - wx, h);
-  ctx.strokeStyle = p > 0.5 ? RED : "rgba(0,0,0,.25)"; ctx.setLineDash([5, 4]); ctx.strokeRect(wx + .5, .5, w - wx - 1, h - 1); ctx.setLineDash([]);
+  ctx.fillStyle = p > 0.5 ? "rgba(239,68,68,.12)" : "rgba(99,102,241,.04)"; ctx.fillRect(wx, 0, w - wx, h);
+  ctx.strokeStyle = p > 0.5 ? "#ef4444" : "rgba(99,102,241,.45)"; ctx.setLineDash([5, 4]); ctx.strokeRect(wx + .5, .5, w - wx - 1, h - 1); ctx.setLineDash([]);
   ctx.font = "9px JetBrains Mono, monospace"; ctx.textAlign = "right";
   CH.forEach((name, ci) => {
     const y0 = rowH * (ci + 0.5);
@@ -52,7 +52,7 @@ function drawEEG() {
     for (let i = 0; i < n; i++) { const x = L + (i / (n - 1)) * (w - L), y = y0 - b[i] * rowH * 0.32; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
     ctx.stroke();
   });
-  ctx.fillStyle = p > 0.5 ? RED : MUTED; ctx.textAlign = "left"; ctx.font = "600 10px JetBrains Mono, monospace";
+  ctx.fillStyle = p > 0.5 ? "#ef4444" : "#6366f1"; ctx.textAlign = "left"; ctx.font = "600 10px JetBrains Mono, monospace";
   ctx.fillText("6-s window →", wx + 6, 12);
 }
 
@@ -64,7 +64,7 @@ function drawProb() {
   ctx.strokeStyle = "rgba(0,0,0,.2)"; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(0, thrY); ctx.lineTo(w, thrY); ctx.stroke(); ctx.setLineDash([]);
   ctx.fillStyle = MUTED; ctx.font = "9px JetBrains Mono, monospace"; ctx.fillText("threshold 0.5", 4, thrY - 4);
   const bw = w / N;
-  P.forEach((v, i) => { ctx.fillStyle = v > 0.5 ? RED : "#c9c9c9"; const bh = v * (h - 4); ctx.fillRect(w - (P.length - i) * bw + 1, h - bh, bw - 2, bh); });
+  P.forEach((v, i) => { ctx.fillStyle = v > 0.5 ? "#ef4444" : "#a5b4fc"; const bh = v * (h - 4); ctx.fillRect(w - (P.length - i) * bw + 1, h - bh, bw - 2, bh); });
 }
 
 function updateSide() {
